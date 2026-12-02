@@ -113,27 +113,67 @@ public class UnitTest1
         Assert.Equal(-50m,result);
     }
 
+        [Theory]
+
+    [InlineData (100,true)]
+    [InlineData(1,true)]
+    [InlineData(0,false)]
+    [InlineData(-10,false)]
+    [InlineData(0.01,true)]
+        public void Test_BoundaryValue_OfInvalidPrice(decimal price, bool expected)
+        {
+            var shopService=new ShopService();
+            
+
+            var result=shopService.IsValidPrice(price);
+
+            Assert.Equal(expected,result);
+        }
+
+
     [Theory]
+    [InlineData (10,5,true)]
+    [InlineData (10,10,true)]
+    [InlineData (10,11,false)]
+    [InlineData (0,5,false)]
+    [InlineData (10,0,true)]
+    [InlineData (10,-5,false)]
+    //när vi dec are värden i test metoden så behöver ha mmotsvarande vår inLine och glömt inte heller att 
+    //skriva till en datatype så som int o.s.v.
+    public void Test_IsInStock_YesOrNo( int stock, int quantiy, bool expected)
+        {
+            var shopService=new ShopService();
+            var product=new Product(1,"Tangentbord",299,10);
 
-[InlineData (100,true)]
-[InlineData(1,true)]
-[InlineData(0,false)]
-[InlineData(-10,false)]
-[InlineData(0.01,true)]
-    public void Test_BoundaryValue_OfInvalidPrice(decimal price, bool expected)
-    {
-        var shopService=new ShopService();
-        
+            var result=shopService.IsInStock(product,quantiy);
 
-        var result=shopService.IsValidPrice(price);
+            Assert.Equal(result,expected);
+        }
 
-        Assert.Equal(expected,result);
+    //Testa metoden ApplyDiscount, den tar emot % värrden och decimaler.
+    [Theory]
+    [InlineData (100,10,90)]
+    [InlineData (200,50,100)]
+    [InlineData (100,0,100)]
+    [InlineData (100,100,0)] //bryt ut o skriv som ett eget test sen.
+    [InlineData (100,-10,100)]
+    [InlineData (100,150,100)]
+
+    public void Test_ValidateCalculations_OfApplyDiscounts(decimal total, int discsountPercent, decimal expected )
+        {
+            //arrange
+            var shopservice=new ShopService();
+
+
+
+            var result=shopservice.ApplyDiscount(total,discsountPercent);
+
+            Assert.Equal(expected,result);
+
+
+        }
+
+
+
+
     }
-
-
-
-
-
-
-
-}
